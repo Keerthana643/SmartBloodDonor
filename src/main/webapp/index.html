@@ -1,81 +1,162 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Smart Blood Donor</title>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Blood Donor</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <h1>Smart Blood Donor Matching System</h1>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
 
-    <hr>
+        <div class="logo">
+            <span class="logo-icon">♥</span>
+            Smart Blood Donor
+        </div>
 
-    <h2>1. Donor Registration</h2>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#services">Services</a>
+            <a href="login.jsp">Login</a>
+            <a href="signup.jsp">Sign Up</a>
+        </div>
 
-    <form action="addDonor" method="post">
+    </nav>
 
-        <input type="text" name="name"
-               placeholder="Donor Name" required>
-        <br><br>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
 
-        <input type="text" name="bloodGroup"
-               placeholder="Blood Group" required>
-        <br><br>
+        <div class="hero-content">
 
-        <input type="text" name="location"
-               placeholder="Location" required>
-        <br><br>
+            <span class="tag">
+                BLOOD DONATION NETWORK
+            </span>
 
-        <input type="tel" name="contactNumber"
-               placeholder="Contact Number" required>
-        <br><br>
+            <h1>
+                Donate Blood.<br>
+                Save Lives.
+            </h1>
 
-        <button type="submit">Register Donor</button>
+            <p>
+                Connecting blood donors with patients
+                through a smart and reliable matching system.
+            </p>
 
-    </form>
+            <a href="registerDonor.jsp" class="hero-btn">
+                Become a Donor →
+            </a>
 
-    <hr>
+        </div>
 
-    <h2>2. Blood Request</h2>
+    </section>
 
-    <form action="addRequest" method="post">
+    <!-- Services Section -->
+    <section class="services" id="services">
 
-        <input type="text" name="patientName"
-               placeholder="Patient Name" required>
-        <br><br>
+        <div class="section-heading">
 
-        <input type="text" name="bloodGroup"
-               placeholder="Blood Group" required>
-        <br><br>
+            <h2>Our Services</h2>
 
-        <input type="text" name="location"
-               placeholder="Location" required>
-        <br><br>
+            <p>Choose a service to get started</p>
 
-        <button type="submit">Submit Request</button>
+        </div>
 
-    </form>
+        <div class="card-container">
 
-    <hr>
+            <!-- Donor Registration -->
+            <div class="service-card">
 
-    <h2>3. Find Matching Donors</h2>
+                <div class="card-icon">♥</div>
 
-    <form action="matchDonors" method="post">
+                <h3>Donor Registration</h3>
 
-        <input type="text" name="bloodGroup"
-               placeholder="Blood Group" required>
-        <br><br>
+                <p>
+                    Register yourself as a blood donor
+                    and help save lives.
+                </p>
 
-        <input type="text" name="location"
-               placeholder="Location" required>
-        <br><br>
+                <a href="registerDonor.jsp"
+                   class="service-btn">
+                    Register Donor →
+                </a>
 
-        <button type="submit">Find Donors</button>
+            </div>
 
-    </form>
+            <!-- Blood Request -->
+            <div class="service-card">
+
+                <div class="card-icon">✚</div>
+
+                <h3>Blood Request</h3>
+
+                <p>
+                    Submit a blood request for a patient
+                    in need.
+                </p>
+
+                <a href="bloodRequest.jsp"
+                   class="service-btn">
+                    Request Blood →
+                </a>
+
+            </div>
+
+            <!-- Matching Donors -->
+            <div class="service-card">
+
+                <div class="card-icon">⌕</div>
+
+                <h3>Find Matching Donors</h3>
+
+                <p>
+                    Find available donors based on
+                    blood group and location.
+                </p>
+
+                <a href="findDonors.jsp"
+                   class="service-btn">
+                    Find Donors →
+                </a>
+
+            </div>
+
+            <!-- Update Availability -->
+            <div class="service-card">
+
+                <div class="card-icon">✓</div>
+
+                <h3>Update Availability</h3>
+
+                <p>
+                    Update your current blood
+                    donation availability.
+                </p>
+
+                <a href="availability.jsp"
+                   class="service-btn">
+                    Update Status →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <h3>Smart Blood Donor</h3>
+
+        <p>Connecting Donors. Supporting Lives.</p>
+
+    </footer>
 
 </body>
 </html>

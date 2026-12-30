@@ -1,6 +1,8 @@
 package com.blooddonor.service;
 
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,7 +27,8 @@ public class DonorService {
 
                 if (d.bloodGroup.equalsIgnoreCase(bloodGroup)
                     && d.availability.equalsIgnoreCase("Available")
-                    && d.location.equalsIgnoreCase(location)) {
+                    && d.location.equalsIgnoreCase(location)
+                    && isEligible(d)) {
 
                     matched.add(d);
                 }
@@ -36,7 +39,8 @@ public class DonorService {
 
                 if (d.bloodGroup.equalsIgnoreCase(bloodGroup)
                     && d.availability.equalsIgnoreCase("Available")
-                    && !d.location.equalsIgnoreCase(location)) {
+                    && !d.location.equalsIgnoreCase(location)
+                    && isEligible(d)) {
 
                     matched.add(d);
                 }
@@ -48,5 +52,18 @@ public class DonorService {
         }
 
         return matched;
+    }
+
+    // Basic donation interval check
+    private boolean isEligible(Donor d) {
+
+        if (d.lastDonationDate == null) {
+            return true;
+        }
+
+        long days = ChronoUnit.DAYS.between(
+                d.lastDonationDate, LocalDate.now());
+
+        return days >= 90;
     }
 }

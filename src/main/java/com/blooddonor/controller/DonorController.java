@@ -2,6 +2,7 @@ package com.blooddonor.controller;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.time.LocalDate;
 
 import com.blooddonor.model.Donor;
 import com.blooddonor.repository.DonorRepository;
@@ -25,6 +26,13 @@ public class DonorController extends HttpServlet {
         d.bloodGroup = request.getParameter("bloodGroup");
         d.location = request.getParameter("location");
         d.contactNumber = request.getParameter("contactNumber");
+
+        String date = request.getParameter("lastDonationDate");
+
+        if (date != null && !date.isEmpty()) {
+            d.lastDonationDate = LocalDate.parse(date);
+        }
+
         d.availability = "Available";
 
         DonorRepository repo = new DonorRepository();

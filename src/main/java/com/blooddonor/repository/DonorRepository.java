@@ -1,6 +1,7 @@
 package com.blooddonor.repository;
 
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -16,8 +17,9 @@ public class DonorRepository {
     public void addDonor(Donor d) throws SQLException {
 
         String sql = "INSERT INTO donor "
-                + "(name, blood_group, location, contact_number, availability) "
-                + "VALUES (?, ?, ?, ?, ?)";
+                + "(name, blood_group, location, contact_number, "
+                + "availability, last_donation_date) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -27,6 +29,12 @@ public class DonorRepository {
             ps.setString(3, d.location);
             ps.setString(4, d.contactNumber);
             ps.setString(5, d.availability);
+
+            if (d.lastDonationDate != null) {
+                ps.setDate(6, Date.valueOf(d.lastDonationDate));
+            } else {
+                ps.setNull(6, java.sql.Types.DATE);
+            }
 
             ps.executeUpdate();
         }
@@ -54,6 +62,12 @@ public class DonorRepository {
                 d.contactNumber = rs.getString("contact_number");
                 d.availability = rs.getString("availability");
 
+                Date date = rs.getDate("last_donation_date");
+
+                if (date != null) {
+                    d.lastDonationDate = date.toLocalDate();
+                }
+
                 list.add(d);
             }
         }
@@ -62,19 +76,21 @@ public class DonorRepository {
     }
 
     // UPDATE AVAILABILITY
-    public void updateAvailability(int id, String status)
+    public boolean updateAvailability(
+            int id, String contactNumber, String status)
             throws SQLException {
 
         String sql = "UPDATE donor SET availability = ? "
-                + "WHERE donor_id = ?";
+                + "WHERE donor_id = ? AND contact_number = ?";
 
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, status);
             ps.setInt(2, id);
+            ps.setString(3, contactNumber);
 
-            ps.executeUpdate();
+            return ps.executeUpdate() > 0;
         }
     }
 

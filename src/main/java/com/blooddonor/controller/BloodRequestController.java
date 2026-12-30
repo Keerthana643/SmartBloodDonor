@@ -1,6 +1,7 @@
 package com.blooddonor.controller;
 
 import java.io.IOException;
+import java.time.LocalDate;
 
 import com.blooddonor.model.BloodRequest;
 import com.blooddonor.repository.BloodRequestRepository;
@@ -23,6 +24,12 @@ public class BloodRequestController extends HttpServlet {
         r.patientName = request.getParameter("patientName");
         r.bloodGroup = request.getParameter("bloodGroup");
         r.location = request.getParameter("location");
+
+        r.unitsRequired = Integer.parseInt(
+                request.getParameter("unitsRequired"));
+
+        r.requestDate = LocalDate.now();
+
         r.status = "Pending";
 
         BloodRequestRepository repo =

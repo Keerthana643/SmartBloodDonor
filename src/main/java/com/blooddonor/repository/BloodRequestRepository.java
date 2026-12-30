@@ -1,6 +1,7 @@
 package com.blooddonor.repository;
 
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -16,8 +17,9 @@ public class BloodRequestRepository {
     public void addRequest(BloodRequest r) {
 
         String sql = "INSERT INTO blood_request "
-                + "(patient_name, blood_group, location, status) "
-                + "VALUES (?, ?, ?, ?)";
+                + "(patient_name, blood_group, location, status, "
+                + "units_required, request_date) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -26,6 +28,13 @@ public class BloodRequestRepository {
             ps.setString(2, r.bloodGroup);
             ps.setString(3, r.location);
             ps.setString(4, r.status);
+            ps.setInt(5, r.unitsRequired);
+
+            if (r.requestDate != null) {
+                ps.setDate(6, Date.valueOf(r.requestDate));
+            } else {
+                ps.setNull(6, java.sql.Types.DATE);
+            }
 
             ps.executeUpdate();
 
@@ -56,6 +65,14 @@ public class BloodRequestRepository {
                 r.bloodGroup = rs.getString("blood_group");
                 r.location = rs.getString("location");
                 r.status = rs.getString("status");
+
+                r.unitsRequired = rs.getInt("units_required");
+
+                Date date = rs.getDate("request_date");
+
+                if (date != null) {
+                    r.requestDate = date.toLocalDate();
+                }
 
                 list.add(r);
             }

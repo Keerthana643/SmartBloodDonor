@@ -2,64 +2,109 @@
 <%@ page import="com.blooddonor.model.Donor" %>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Matching Donors</title>
     <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Matching Donors</title>
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <h1>Matching Blood Donors</h1>
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">♥</span>
+            Smart Blood Donor
+        </div>
 
-    <%
-        List<Donor> donors = (List<Donor>)
-                request.getAttribute("matchedDonors");
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+        </div>
+    </nav>
 
-        if (donors == null || donors.isEmpty()) {
-    %>
+    <section class="results-header">
+        <h1>Matching Blood Donors</h1>
+        <p>Available donors matching your blood group and location.</p>
+    </section>
 
-        <h3>No matching donors available.</h3>
-
-    <%
-        } else {
-    %>
-
-    <table border="1" cellpadding="10">
-
-        <tr>
-            <th>Name</th>
-            <th>Blood Group</th>
-            <th>Location</th>
-            <th>Contact Number</th>
-            <th>Availability</th>
-        </tr>
+    <main class="results-container">
 
         <%
-            for (Donor d : donors) {
+            List<Donor> donors = (List<Donor>)
+                    request.getAttribute("matchedDonors");
+
+            if (donors == null || donors.isEmpty()) {
         %>
 
-        <tr>
-            <td><%= d.name %></td>
-            <td><%= d.bloodGroup %></td>
-            <td><%= d.location %></td>
-            <td><%= d.contactNumber %></td>
-            <td><%= d.availability %></td>
-        </tr>
+            <div class="empty-state">
+                <h2>No Matching Donors</h2>
+                <p>Try another blood group or location.</p>
+            </div>
+
+        <%
+            } else {
+        %>
+
+            <div class="table-wrapper">
+
+                <table class="donor-table">
+
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Blood Group</th>
+                            <th>Location</th>
+                            <th>Contact Number</th>
+                            <th>Availability</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <%
+                            for (Donor d : donors) {
+                        %>
+
+                        <tr>
+                            <td><%= d.name %></td>
+
+                            <td>
+                                <span class="blood-badge">
+                                    <%= d.bloodGroup %>
+                                </span>
+                            </td>
+
+                            <td><%= d.location %></td>
+                            <td><%= d.contactNumber %></td>
+                            <td><%= d.availability %></td>
+                        </tr>
+
+                        <%
+                            }
+                        %>
+                    </tbody>
+
+                </table>
+
+            </div>
 
         <%
             }
         %>
 
-    </table>
+        <a href="index.html" class="back-btn">
+            ← Back to Home
+        </a>
 
-    <%
-        }
-    %>
+    </main>
 
-    <br>
-
-    <a href="index.html">Back to Home</a>
+    <footer>
+        <h3>Smart Blood Donor</h3>
+        <p>Connecting Donors. Supporting Lives.</p>
+    </footer>
 
 </body>
 </html>

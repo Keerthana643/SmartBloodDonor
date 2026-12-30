@@ -7,18 +7,21 @@ import java.sql.SQLException;
 public class DBConnection {
 
     private static final String URL =
-        System.getenv().getOrDefault("DB_URL",
-        "jdbc:postgresql://localhost:5432/smart_blood_donor");
+        "jdbc:postgresql://host.docker.internal:5433/smart_blood_donor";
 
-    private static final String USER =
-        System.getenv().getOrDefault("DB_USER", "postgres");
+    private static final String USER = "postgres";
 
     private static final String PASSWORD =
         System.getenv("DB_PASSWORD");
 
     public static Connection getConnection()
             throws SQLException {
-                
+
+        try {
+            Class.forName("org.postgresql.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new SQLException("PostgreSQL Driver not found", e);
+        }
 
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
