@@ -15,31 +15,22 @@ public class DonorService {
             String bloodGroup, String location) {
 
         DonorRepository repo = new DonorRepository();
-
         List<Donor> matched = new ArrayList<>();
 
         try {
 
             List<Donor> donors = repo.getAllDonors();
 
-            // First priority: Same location
             for (Donor d : donors) {
 
-                if (d.bloodGroup.equalsIgnoreCase(bloodGroup)
-                    && d.availability.equalsIgnoreCase("Available")
-                    && d.location.equalsIgnoreCase(location)
-                    && isEligible(d)) {
-
-                    matched.add(d);
-                }
-            }
-
-            // Second priority: Other locations
-            for (Donor d : donors) {
-
-                if (d.bloodGroup.equalsIgnoreCase(bloodGroup)
-                    && d.availability.equalsIgnoreCase("Available")
-                    && !d.location.equalsIgnoreCase(location)
+                if (d.bloodGroup != null
+                    && d.location != null
+                    && d.availability != null
+                    && bloodGroup != null
+                    && location != null
+                    && d.bloodGroup.trim().equalsIgnoreCase(bloodGroup.trim())
+                    && d.location.trim().equalsIgnoreCase(location.trim())
+                    && d.availability.trim().equalsIgnoreCase("Available")
                     && isEligible(d)) {
 
                     matched.add(d);
@@ -54,7 +45,6 @@ public class DonorService {
         return matched;
     }
 
-    // Basic donation interval check
     private boolean isEligible(Donor d) {
 
         if (d.lastDonationDate == null) {
