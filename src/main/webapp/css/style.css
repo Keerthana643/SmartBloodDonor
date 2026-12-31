@@ -455,3 +455,56 @@ select:focus {
 .service-card p {
     flex: 1;
 }
+
+/* Additional UI Improvements */
+
+.nav-links a {
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.nav-links a:hover {
+    background: #fff0f3;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "♥";
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 190px;
+    color: rgba(255, 255, 255, 0.10);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.service-card {
+    border-top: 4px solid #e11d48;
+}
+
+.service-btn:focus-visible,
+.hero-btn:focus-visible,
+.nav-links a:focus-visible {
+    outline: 3px solid #e11d48;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
